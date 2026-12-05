@@ -58,7 +58,9 @@ export function FunctionSourcePanel({
   }, [draft.runtime, draft.sourceCode, source]);
 
   async function saveSource() {
-    let nextSource: FunctionSource | null = null;
+    // Widen the initial value: TypeScript doesn't track the assignment inside
+    // the doAction callback, so a plain `= null` would narrow this to never.
+    let nextSource = null as FunctionSource | null;
     await doAction("source", async () => {
       const result = await api.updateFunctionSource(serviceId, draft);
       nextSource = result.source;
