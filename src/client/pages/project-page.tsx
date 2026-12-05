@@ -401,7 +401,7 @@ export function ProjectPage({ projectSlug }: { projectSlug: string }) {
                                 onClear={() => setServiceSearch("")}
                               />
                             ) : (
-                              <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                              <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
                                 {visibleServices.map((service) => (
                                   <ProjectServiceCard
                                     key={service.id}
